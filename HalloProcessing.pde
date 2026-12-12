@@ -9,6 +9,9 @@ int ZEILEN = 5;
 
 int kuerbisgroesse = 40;
 
+boolean[][] zerstoert = new boolean[SPALTEN][ZEILEN];
+
+
 void setup() {
   size(500, 700);
 }
@@ -50,8 +53,10 @@ void draw() {
         x + kuerbisgroesse / 2 >= 20 + i * 1.2 * blockbreite && 
         y + kuerbisgroesse / 2 >= 20 + j * 1.2 * blockhoehe
       ) {
+        zerstoert[i][j] = true;
         println("kollidiert");
-      } else {
+      } 
+      if (! zerstoert[i][j]) {
         rect (20 + i * 1.2 * blockbreite, 20 + j * 1.2 * blockhoehe, blockbreite, blockhoehe);
       }
     }
