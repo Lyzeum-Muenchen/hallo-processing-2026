@@ -14,6 +14,8 @@ int schlaegerhoehe = 10;
 
 boolean[][] zerstoert = new boolean[SPALTEN][ZEILEN];
 
+int punkte = 0;
+
 
 void setup() {
   size(500, 700);
@@ -59,12 +61,14 @@ void draw() {
     colorMode(RGB);
     for (int i = 0; i < SPALTEN; i = i+1) {
       if (
+        !zerstoert[i][j] &&
         x - kuerbisgroesse / 2 <= 20 + i * 1.2 * blockbreite + blockbreite &&
         y - kuerbisgroesse / 2 <= 20 + j * 1.2 * blockhoehe + blockhoehe &&
         x + kuerbisgroesse / 2 >= 20 + i * 1.2 * blockbreite && 
         y + kuerbisgroesse / 2 >= 20 + j * 1.2 * blockhoehe
       ) {
         zerstoert[i][j] = true;
+        punkte = punkte + 1;
         println("kollidiert");
       } 
       if (! zerstoert[i][j]) {
@@ -72,4 +76,7 @@ void draw() {
       }
     }
   }
+
+  fill(255);
+  text("Punkte: " + punkte, 20, height - 20);
 }
