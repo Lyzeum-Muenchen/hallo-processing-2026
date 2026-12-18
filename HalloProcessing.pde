@@ -9,6 +9,9 @@ int ZEILEN = 5;
 
 int kuerbisgroesse = 40;
 
+int schlaegerbreite = 80;
+int schlaegerhoehe = 10;
+
 boolean[][] zerstoert = new boolean[SPALTEN][ZEILEN];
 
 
@@ -38,6 +41,9 @@ void draw() {
   ellipse(x-10, y, 20, 38);
   ellipse(x, y, 20, 40);
   ellipse(x+10, y, 20, 38);
+
+  fill(255);
+  rect(mouseX - schlaegerbreite / 2, height - 50, schlaegerbreite, schlaegerhoehe);
 
   float blockbreite = (width - 40)/(SPALTEN + 0.2 * (SPALTEN - 1) );
   float blockhoehe  = (height - 40)/(ZEILEN + 0.2 * (ZEILEN - 1) ) * 0.33;
