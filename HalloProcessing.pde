@@ -35,6 +35,7 @@ void draw() {
     x + kuerbisgroesse / 2 >= mouseX - schlaegerbreite / 2
   ) {
     gy = -gy;
+    gx = (x - mouseX) / 10;
   }
   if (x + 20 >= width) {
     gx = -gx;
