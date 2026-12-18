@@ -29,7 +29,11 @@ void draw() {
   if (x - 20 <= 0) {
     gx = -gx;
   }
-  if (y + 20 >= height) {
+  if (
+    y + kuerbisgroesse / 2 >= height - 50 &&
+    x - kuerbisgroesse / 2 <= mouseX + schlaegerbreite / 2 &&
+    x + kuerbisgroesse / 2 >= mouseX - schlaegerbreite / 2
+  ) {
     gy = -gy;
   }
   if (x + 20 >= width) {
