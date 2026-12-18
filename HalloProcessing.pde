@@ -1,8 +1,8 @@
-int x = 400;
-int y = 150;
+int x = 250;
+int y = 350;
 
-int gx = -2;
-int gy = -1;
+int gx = 3;
+int gy = -5;
 
 int SPALTEN = 10;
 int ZEILEN = 5;
