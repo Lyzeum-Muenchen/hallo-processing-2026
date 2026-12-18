@@ -79,4 +79,17 @@ void draw() {
 
   fill(255);
   text("Punkte: " + punkte, 20, height - 20);
+
+  if (y - kuerbisgroesse / 2 > height) {
+    textSize(50);
+    textAlign(CENTER);
+    text("GAME OVER", width / 2, height / 2);
+    noLoop();
+  }
+  if (punkte == SPALTEN * ZEILEN) {
+    textSize(50);
+    textAlign(CENTER);
+    text("GEWONNEN!", width / 2, height / 2);
+    noLoop();
+  }
 }
