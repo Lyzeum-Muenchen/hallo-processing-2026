@@ -23,6 +23,8 @@ void setup() {
 
 void draw() {
   background(0, 0, 50);
+  int altesX = x;
+  int altesY = y;
   x = x + gx;
   y = y + gy;
   if (y - 20 <= 0) {
@@ -55,6 +57,9 @@ void draw() {
   float blockbreite = (width - 40)/(SPALTEN + 0.2 * (SPALTEN - 1) );
   float blockhoehe  = (height - 40)/(ZEILEN + 0.2 * (ZEILEN - 1) ) * 0.33;
 
+  boolean abprallenX = false;
+  boolean abprallenY = false;
+
   for (int j = 0; j < ZEILEN; j = j+1) {
     colorMode(HSB);
     fill(255/ZEILEN * j,255,255);
@@ -70,11 +75,32 @@ void draw() {
         zerstoert[i][j] = true;
         punkte = punkte + 1;
         println("kollidiert");
-      } 
+        if (
+          altesX - kuerbisgroesse / 2 <= 20 + i * 1.2 * blockbreite + blockbreite &&
+          altesX + kuerbisgroesse / 2 >= 20 + i * 1.2 * blockbreite
+        ) {
+          abprallenY = true;
+        } else if (
+          altesY - kuerbisgroesse / 2 <= 20 + j * 1.2 * blockhoehe + blockhoehe &&
+          altesY + kuerbisgroesse / 2 >= 20 + j * 1.2 * blockhoehe
+        ) {
+          abprallenX = true;
+        } else {
+          abprallenX = true;
+          abprallenY = true;
+        }
+      }
       if (! zerstoert[i][j]) {
         rect (20 + i * 1.2 * blockbreite, 20 + j * 1.2 * blockhoehe, blockbreite, blockhoehe);
       }
     }
+  }
+
+  if (abprallenX) {
+    gx = -gx;
+  }
+  if (abprallenY) {
+    gy = -gy;
   }
 
   fill(255);
