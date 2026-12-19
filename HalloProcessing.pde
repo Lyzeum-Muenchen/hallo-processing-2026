@@ -1,8 +1,11 @@
-int x = 400;
-int y = 150;
+int x = 250;
+int y = 350;
 
-int gx = -2;
-int gy = -1;
+int gx = 3;
+int gy = -5;
+
+int schlaegerbreite = 80;
+int schlaegerhoehe = 10;
 
 int SPALTEN = 10;
 int ZEILEN = 5;
@@ -26,8 +29,15 @@ void draw() {
   if (x - 20 <= 0) {
     gx = -gx;
   }
-  if (y + 20 >= height) {
+
+  if (
+    y + kuerbisgroesse / 2 >= height - 50 &&
+    y - kuerbisgroesse / 2 <= height - 40 &&
+    x - kuerbisgroesse / 2 <= mouseX + schlaegerbreite / 2 &&
+    x + kuerbisgroesse / 2 >= mouseX - schlaegerbreite / 2
+  ) {
     gy = -gy;
+    y = height - 50 - kuerbisgroesse / 2;
   }
   if (x + 20 >= width) {
     gx = -gx;
@@ -38,6 +48,9 @@ void draw() {
   ellipse(x-10, y, 20, 38);
   ellipse(x, y, 20, 40);
   ellipse(x+10, y, 20, 38);
+  
+  fill(255);
+  rect(mouseX - schlaegerbreite / 2, height - 50, schlaegerbreite, schlaegerhoehe);
 
   float blockbreite = (width - 40)/(SPALTEN + 0.2 * (SPALTEN - 1) );
   float blockhoehe  = (height - 40)/(ZEILEN + 0.2 * (ZEILEN - 1) ) * 0.33;
